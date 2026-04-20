@@ -169,7 +169,7 @@ def client2serv(client,server):
             write_varint(protocol_version) +
             write_string(server_address) +
             struct.pack(">H", server_port) +
-            write_varint(next_state)
+            write_varint(2) # Force login even if transferring
         )
         if next_state == 1: # Server Ping
             answer_serverping(client)
