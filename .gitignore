@@ -1,0 +1,4 @@
+srv/
+__pycache__/
+.vscode/
+passwords.txt
