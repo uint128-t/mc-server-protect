@@ -60,12 +60,7 @@ def handle_client(conn, addr, vserv):
         send_packet(conn, 0x02, login_success_data)
 
         # Read Login Acknowledgement
-        length = read_varint(conn)
-        packet_id = read_varint(conn)
-        if packet_id != 0x03:
-            print("client did not acknowledge login")
-            conn.close()
-            return
+        wait_for_packet_id(conn,0x03)
         print("Client acknowledged login")
 
         # Serverbound Plugin Message: Send Brand
